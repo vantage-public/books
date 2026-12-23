@@ -7,7 +7,7 @@ accounts and the reports an accountant asks for. It was built with
 every amount kept. The repository carries a six-month sample of them (`tests/sample.surql`:
 October 2018 to March 2019, 241 documents).
 
-**Live demo: https://books-vg-129027965449.europe-west2.run.app**
+**Live demo: https://books.apps.vantage-ui.com**
 
 > The demo has no sign-in, so anyone with the link can read the books and change them. The
 > names are fictional; treat everything in it as sample data.
@@ -38,7 +38,7 @@ and deleting a document takes its lines, allocations and attachments with it.
   from the same folder.
 - **The web app** (`web/books/`) is React on `@vantage-ui/client`, talking to `api/books.yaml`
   over a WebSocket. Every write is an action (`action/`).
-- **In production** it runs on `vantage-server` as the Cloud Run service `books-vg`, which
+- **In production** it runs on `vantage-server` on the Vantage demo cluster, which
   serves the web app and the WebSocket API.
 - **SurrealDB** holds the books and the rules, so they hold for every client.
 
@@ -70,17 +70,15 @@ and deleting a document takes its lines, allocations and attachments with it.
 
 ## Deploying
 
-Every push to `main` that touches the app runs `.github/workflows/deploy-books.yaml`. It
-builds the image from the `Dockerfile` (the API and the built web app on `vantage-server`),
-pushes it to Artifact Registry and deploys it to the Cloud Run service `books-vg` in
-`europe-west2`, then smoke-tests the URL over HTTP and the WebSocket. The workflow signs in
-to Google Cloud through Workload Identity Federation, and only from a protected `main`, so
-the repository holds no keys.
+Every push to `main` runs `.github/workflows/deploy.yaml`, which calls
+[vantage-public/deploy](https://github.com/vantage-public/deploy). It builds the image from the
+`Dockerfile` (the API and the built web app on `vantage-server`) and proposes it as the next
+version in [vantage-public/gitops](https://github.com/vantage-public/gitops). Merging that pull
+request releases it.
 
 Pull requests run `.github/workflows/checks.yaml`. It type-checks, tests and builds the web
 app and lints the workflows. It also starts a throwaway SurrealDB, loads the schema and the
 sample, checks the rules, and runs the API on `vantage-server` with the `ci` profile.
 
-Production data is in SurrealDB Cloud (namespace `books`, database `books`). Its connection
-URL is the Secret Manager secret `books-vg-surreal-url`. `tests/make_prod_env.py` writes
-`.env.prod` and `private/cloud.env` from it, and `tests/load_cloud.sh` loads the books there.
+Production data is in the cluster's SurrealDB, in a namespace of its own. The cluster passes its
+address and login to the app.

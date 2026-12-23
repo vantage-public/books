@@ -53,8 +53,8 @@ everything), ? shortcuts, toasts for outcomes, a banner while the connection is 
 
 `src/analytics.ts` sends to the vantage-ui.com GA4 property (`G-R3BJYDRX24`, content group
 `demo-books`), so a visit from the site to the demo stays one session. The tag loads only
-when the page is served from `books.demo.vantage-ui.com`. Anywhere else (localhost, the
-`*.run.app` preview, e2e runs) nothing is sent, and each event is logged to the console as
+when the page is served from `books.apps.vantage-ui.com`. Anywhere else (localhost,
+e2e runs) nothing is sent, and each event is logged to the console as
 `[ga] name params` instead.
 
 Page views are not sent by hand. The router uses the History API (`BrowserRouter`), and
