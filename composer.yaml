@@ -8,7 +8,7 @@
 # picked, and nothing is reachable from the local network.
 services:
   surrealdb:
-    # the 3.x line, as production (SurrealDB Cloud 3.x); checks.yaml tests the same tag, move them together
+    # the 3.x line, as production; checks.yaml tests the same tag, move them together
     image: surrealdb/surrealdb:v3
     command: start --user root --pass root --bind 0.0.0.0:8000 rocksdb:/home/nonroot/db.db
     ports:

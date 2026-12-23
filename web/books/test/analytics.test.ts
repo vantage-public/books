@@ -22,7 +22,7 @@ describe("track", () => {
   });
 
   it("loads gtag once on the production host", async () => {
-    const { append, log } = await trackOn("books.demo.vantage-ui.com");
+    const { append, log } = await trackOn("books.apps.vantage-ui.com");
     expect(append).toHaveBeenCalledTimes(1);
     expect((append.mock.calls[0]![0] as HTMLScriptElement).src).toBe("https://www.googletagmanager.com/gtag/js?id=G-R3BJYDRX24");
     expect(log).not.toHaveBeenCalled();

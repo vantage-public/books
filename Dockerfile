@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 # One API of this project with its web frontend on vantage-server:
-#   docker build --platform linux/amd64 --build-arg API=books -t books .
-ARG WEB_DEV=romaninsh/vantage-web-dev:1.12.3
-ARG SERVER=romaninsh/vantage-server:1.12.3
+#   docker build --build-arg API=books -t books .
+ARG WEB_DEV=romaninsh/vantage-web-dev:1.21.5
+ARG SERVER=romaninsh/vantage-server:1.21.5
 
 # The built site is plain files, so this stage runs natively even when the image is for another platform.
 FROM --platform=$BUILDPLATFORM ${WEB_DEV} AS web

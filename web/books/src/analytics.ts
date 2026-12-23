@@ -6,7 +6,7 @@
 // sent by hand. Events are listed in docs/web-app.md.
 
 const ID = "G-R3BJYDRX24";
-const PRODUCTION_HOST = "books.demo.vantage-ui.com";
+const PRODUCTION_HOST = "books.apps.vantage-ui.com";
 
 type Params = Record<string, string | number | boolean>;
 type Gtag = (...args: unknown[]) => void;

@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SERVER_IMAGE: romaninsh/vantage-server:1.12.3
+  SERVER_IMAGE: romaninsh/vantage-server:1.21.5
 
 jobs:
   web:
@@ -76,7 +76,7 @@ jobs:
           cache-dependency-path: web/books/package-lock.json
 
       # a step, not a service container: services can't be given the `start` command line.
-      # The 3.x line, as production (SurrealDB Cloud 3.x) and composer.yaml.
+      # The 3.x line, as production and composer.yaml.
       - name: Start SurrealDB
         run: |
           docker run -d --name surrealdb -p 8000:8000 surrealdb/surrealdb:v3 start --user root --pass root memory

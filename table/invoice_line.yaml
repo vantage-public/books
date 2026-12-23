@@ -4,7 +4,8 @@ datasource: surrealdb
 title: Invoice lines
 columns:
   id: { type: string, flags: [id, hidden] }
-  doc: { type: string, label: Document, flags: [hidden], references: doc }
+  # not hidden: the web app loads an invoice's lines by it (a hidden column can't be filtered on)
+  doc: { type: string, label: Document, references: doc }
   rank: { type: int, label: "#" }
   description: { type: string, label: Description, flags: [title, searchable] }
   nominal: { type: string, label: Nominal, flags: [mandatory], references: nominal }
